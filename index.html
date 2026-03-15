@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistical Modeling · Interactive Course</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <button id="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+        <aside id="sidebar">
+            <div id="sidebar-header">
+                <h1>Statistical Modeling</h1>
+                <p class="author">Dobson & Barnett · McCullagh & Nelder · Bates · Kleinbaum & Klein · Hastie, Tibshirani & Friedman</p>
+                <div id="progress-container">
+                    <div id="progress-bar"><div id="progress-fill"></div></div>
+                    <span id="progress-text">0%</span>
+                </div>
+            </div>
+            <div id="search-container">
+                <input type="text" id="search-input" placeholder="Search topics...">
+            </div>
+            <nav id="chapter-nav"></nav>
+            <div id="sidebar-footer"><p class="copyright-notice" style="font-size:0.7rem;color:#888;margin-top:12px;text-align:center;">&copy; 2026 Hengzhe Zhao · AGPL-3.0 &amp; Commercial</p>
+                <button id="reset-progress">Reset Progress</button>
+            </div>
+        </aside>
+        <main id="main-content">
+            <div id="welcome-screen">
+                <div class="welcome-hero">
+                    <h1>Statistical Modeling</h1>
+                    <h2>An Interactive Journey</h2>
+                    <p class="welcome-description">
+                        A rigorous, visualization-driven course through statistical modeling,
+                        from linear regression foundations and generalized linear models to mixed effects,
+                        survival analysis, nonparametric methods, and modern regularization techniques.
+                        Based on Dobson & Barnett, McCullagh & Nelder, Bates, Kleinbaum & Klein, and Hastie, Tibshirani & Friedman.
+                    </p>
+                </div>
+                <div class="roadmap">
+                    <h3>Course Roadmap</h3>
+                    <div class="roadmap-parts">
+                        <div class="roadmap-part">
+                            <h4>Part A: Regression Foundations</h4>
+                            <ul>
+                                <li>Ch 0: Simple Linear Regression Review</li>
+                                <li>Ch 1: Multiple Linear Regression</li>
+                                <li>Ch 2: Regression Diagnostics</li>
+                                <li>Ch 3: Weighted & Robust Regression</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-part">
+                            <h4>Part B: Generalized Linear Models</h4>
+                            <ul>
+                                <li>Ch 4: Exponential Family & Link Functions</li>
+                                <li>Ch 5: GLM Fitting & Inference</li>
+                                <li>Ch 6: Logistic Regression</li>
+                                <li>Ch 7: Poisson Regression & Count Models</li>
+                                <li>Ch 8: Quasi-Likelihood & Model Selection</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-part">
+                            <h4>Part C: Mixed Effects Models</h4>
+                            <ul>
+                                <li>Ch 9: Random Intercept Models</li>
+                                <li>Ch 10: Random Slopes & Crossed Effects</li>
+                                <li>Ch 11: REML, ML & Model Comparison</li>
+                                <li>Ch 12: Generalized Linear Mixed Models</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-part">
+                            <h4>Part D: Survival Analysis</h4>
+                            <ul>
+                                <li>Ch 13: Censoring & Survival Functions</li>
+                                <li>Ch 14: Nonparametric Comparisons</li>
+                                <li>Ch 15: Cox Proportional Hazards Model</li>
+                                <li>Ch 16: Parametric Survival & Competing Risks</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-part">
+                            <h4>Part E: Nonparametric & Semiparametric</h4>
+                            <ul>
+                                <li>Ch 17: Kernel Smoothing & Splines</li>
+                                <li>Ch 18: Generalized Additive Models</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-part">
+                            <h4>Part F: Advanced Topics</h4>
+                            <ul>
+                                <li>Ch 19: Model Diagnostics & Resampling</li>
+                                <li>Ch 20: Regularized Regression</li>
+                                <li>Ch 21: Introduction to Bayesian Regression</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <p class="welcome-start">Select a chapter from the sidebar to begin.</p>
+            </div>
+            <div id="chapter-content" style="display:none;">
+                <div id="chapter-header">
+                    <div id="chapter-number-badge"></div>
+                    <h1 id="chapter-title"></h1>
+                    <p id="chapter-subtitle"></p>
+                </div>
+                <div id="section-tabs"></div>
+                <article id="section-content"></article>
+                <div id="exercises-panel" style="display:none;">
+                    <h3>Exercises</h3>
+                    <div id="exercises-list"></div>
+                </div>
+                <div id="chapter-nav-buttons">
+                    <button id="prev-btn" disabled>&larr; Previous</button>
+                    <span id="section-indicator"></span>
+                    <button id="next-btn">Next &rarr;</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script src="viz-engine.js"></script>
+
+    <!-- Chapter manifest for lazy loading -->
+    <script>
+    window.CHAPTER_MANIFEST = [
+        {number:0,  id:'ch00', title:'Simple Linear Regression Review',              file:'ch00-simple-linear-regression'},
+        {number:1,  id:'ch01', title:'Multiple Linear Regression',                   file:'ch01-multiple-linear-regression'},
+        {number:2,  id:'ch02', title:'Regression Diagnostics',                       file:'ch02-regression-diagnostics'},
+        {number:3,  id:'ch03', title:'Weighted & Robust Regression',                 file:'ch03-weighted-robust-regression'},
+        {number:4,  id:'ch04', title:'Exponential Family & Link Functions',           file:'ch04-exponential-family-link'},
+        {number:5,  id:'ch05', title:'GLM Fitting & Inference',                      file:'ch05-glm-fitting-inference'},
+        {number:6,  id:'ch06', title:'Logistic Regression',                          file:'ch06-logistic-regression'},
+        {number:7,  id:'ch07', title:'Poisson Regression & Count Models',            file:'ch07-poisson-count-models'},
+        {number:8,  id:'ch08', title:'Quasi-Likelihood & Model Selection',           file:'ch08-quasi-likelihood-model-selection'},
+        {number:9,  id:'ch09', title:'Random Intercept Models',                      file:'ch09-random-intercept'},
+        {number:10, id:'ch10', title:'Random Slopes & Crossed Effects',              file:'ch10-random-slopes-crossed'},
+        {number:11, id:'ch11', title:'REML, ML & Model Comparison',                  file:'ch11-reml-ml-comparison'},
+        {number:12, id:'ch12', title:'Generalized Linear Mixed Models',              file:'ch12-glmm'},
+        {number:13, id:'ch13', title:'Censoring & Survival Functions',               file:'ch13-censoring-survival'},
+        {number:14, id:'ch14', title:'Nonparametric Comparisons',                    file:'ch14-nonparametric-comparisons'},
+        {number:15, id:'ch15', title:'Cox Proportional Hazards Model',               file:'ch15-cox-proportional-hazards'},
+        {number:16, id:'ch16', title:'Parametric Survival & Competing Risks',        file:'ch16-parametric-survival'},
+        {number:17, id:'ch17', title:'Kernel Smoothing & Splines',                   file:'ch17-kernel-smoothing-splines'},
+        {number:18, id:'ch18', title:'Generalized Additive Models',                  file:'ch18-gam'},
+        {number:19, id:'ch19', title:'Model Diagnostics & Resampling',               file:'ch19-diagnostics-resampling'},
+        {number:20, id:'ch20', title:'Regularized Regression',                       file:'ch20-regularized-regression'},
+        {number:21, id:'ch21', title:'Introduction to Bayesian Regression',          file:'ch21-bayesian-regression'}
+    ];
+    </script>
+
+    <script src="app.js"></script>
+</body>
+</html>
